@@ -65,8 +65,11 @@ export default function Countdown() {
   ];
 
   return (
-    <section className="bg-[#FFF8FA] px-6 py-24">
-      <p className="text-center text-xs uppercase tracking-[0.35em] text-slate-500">
+    <section
+  id="countdown"
+  className="px-6 py-24 bg-[#F7FAFD]"
+>
+      <p className="text-center text-xs uppercase tracking-[0.35em] text-[#5C6E8C]">
         Countdown
       </p>
 
@@ -74,13 +77,13 @@ export default function Countdown() {
         {cards.map((card) => (
           <div
             key={card.label}
-            className="rounded-3xl bg-white p-7 text-center shadow-sm"
+            className="rounded-3xl bg-white p-7 text-center shadow-sm border border-[#E4EAF3]"
           >
-            <h2 className="heading-font text-6xl text-[#D89AB0]">
+            <h2 className="heading-font text-6xl text-[#778FB2]">
               {card.value}
             </h2>
 
-            <p className="mt-3 text-xs uppercase tracking-[0.35em] text-slate-500">
+            <p className="mt-3 text-xs uppercase tracking-[0.35em] text-[#5C6E8C]">
               {card.label}
             </p>
           </div>

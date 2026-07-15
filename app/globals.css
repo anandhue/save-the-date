@@ -1,16 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #fffdfb;
-  --foreground: #2b2b2b;
-
-  --primary: #ddb8c4;
-  --secondary: #f7edf0;
-  --gold: #c8a75b;
-}
-
-* {
-  box-sizing: border-box;
+  --background: #ffffff;
+  --foreground: #1a3b69;
 }
 
 html {
@@ -18,15 +10,86 @@ html {
 }
 
 body {
-  background: var(--background);
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: #ffffff;
   color: var(--foreground);
   font-family: var(--font-body), sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: rgba(119, 143, 178, 0.28);
+  color: white;
 }
 
 .heading-font {
-  font-family: var(--font-heading), serif;
+  font-family: var(--font-heading);
 }
 
-.gold {
-  color: var(--gold);
+.script-font {
+  font-family: var(--font-intro);
+}
+
+.section-title {
+  color: #1a3b69;
+  font-size: 2.7rem;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.gold-text {
+  color: #778fb2;
+}
+
+.gold-divider {
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(119, 143, 178, 0.75),
+    transparent
+  );
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(163, 178, 202, 0.4);
+  box-shadow:
+    0 30px 90px rgba(26, 59, 105, .10),
+    inset 0 1px rgba(255,255,255,.5);
+}
+
+.arch-card {
+  border-radius: 220px 220px 0 0;
+}
+
+body::-webkit-scrollbar {
+  width: 8px;
+}
+
+body::-webkit-scrollbar-thumb {
+  background: rgba(119,143,178,.45);
+  border-radius: 50px;
+}
+
+body::-webkit-scrollbar-track {
+  background: #f7fafd;
+}
+
+.fade-top {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at top,
+    rgba(119,143,178,.08),
+    transparent 45%);
+  pointer-events: none;
 }
