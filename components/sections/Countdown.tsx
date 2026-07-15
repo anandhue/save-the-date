@@ -65,29 +65,28 @@ export default function Countdown() {
   ];
 
   return (
-    <section
-  id="countdown"
-  className="px-6 py-24 bg-[#F7FAFD]"
->
-      <p className="text-center text-xs uppercase tracking-[0.35em] text-[#5C6E8C]">
-        Countdown
-      </p>
+    <section id="countdown" className="section-pad bg-[#F7FAFD]">
+      <div className="section-inner">
+        <p className="text-center text-sm uppercase tracking-[0.35em] text-[#5C6E8C]">
+          Countdown
+        </p>
 
-      <div className="mt-12 grid grid-cols-2 gap-5">
-        {cards.map((card) => (
-          <div
-            key={card.label}
-            className="rounded-3xl bg-white p-7 text-center shadow-sm border border-[#E4EAF3]"
-          >
-            <h2 className="heading-font text-6xl text-[#778FB2]">
-              {card.value}
-            </h2>
+        <div className="mt-12 grid grid-cols-2 gap-5 md:grid-cols-4 md:gap-6">
+          {cards.map((card) => (
+            <div
+              key={card.label}
+              className="rounded-3xl border border-[#89CFF0]/50 bg-white p-7 text-center shadow-md md:p-8"
+            >
+              <h2 className="heading-font text-6xl text-[#778FB2] md:text-5xl lg:text-6xl">
+                {card.value}
+              </h2>
 
-            <p className="mt-3 text-xs uppercase tracking-[0.35em] text-[#5C6E8C]">
-              {card.label}
-            </p>
-          </div>
-        ))}
+              <p className="mt-3 text-xs uppercase tracking-[0.35em] text-[#5C6E8C]">
+                {card.label}
+              </p>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

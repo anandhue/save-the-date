@@ -10,24 +10,14 @@ import MusicPlayer from "@/components/MusicPlayer";
 export default function Home() {
   return (
     <main className="min-h-screen bg-[#FCFBF8] text-[#2E2A2A]">
-
       <Hero />
-
       <MusicPlayer />
-
       <Countdown />
-
       <Programme />
-
-      {/* Our Story */}
       <Story />
-
       <Gallery />
-
       <RSVP />
-
       <Footer />
-
     </main>
   );
 }

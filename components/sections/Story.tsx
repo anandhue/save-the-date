@@ -108,7 +108,6 @@ const milestones = [
     title: "We Met",
     description: "Met in our first year of college.",
     icon: <LeafIcon />,
-    type: "photo" as const,
     image: "/images/gallery/6.jpg",
     rotate: -3,
   },
@@ -117,7 +116,6 @@ const milestones = [
     title: "Became Friends",
     description: "We became friends and made countless memories.",
     icon: <HeartIcon />,
-    type: "photo" as const,
     image: "/images/gallery/3.jpg",
     rotate: 2,
   },
@@ -126,7 +124,6 @@ const milestones = [
     title: "Fell in Love",
     description: "Our friendship turned into something beautiful.",
     icon: <HeartIcon />,
-    type: "photo" as const,
     image: "/images/gallery/2.jpg",
     rotate: -2,
   },
@@ -135,20 +132,42 @@ const milestones = [
     title: "Getting Married",
     description: "Finally getting married and beginning our forever.",
     icon: <RingIcon />,
-    type: "photo" as const,
     image: "/images/gallery/4.jpg",
     rotate: 2,
   },
 ];
 
+function Polaroid({
+  image,
+  title,
+  rotate,
+  className = "",
+}: {
+  image: string;
+  title: string;
+  rotate: number;
+  className?: string;
+}) {
+  return (
+    <div
+      className={`relative bg-white p-2 pb-4 shadow-sm ${className}`}
+      style={{ transform: `rotate(${rotate}deg)` }}
+    >
+      <span
+        className="absolute -top-2 left-1/2 h-4 w-10 -translate-x-1/2 bg-[#A9C4E0]/60"
+        style={{ transform: "rotate(-3deg)" }}
+      />
+      <div className="relative aspect-square w-full overflow-hidden">
+        <Image src={image} alt={title} fill className="object-cover" />
+      </div>
+    </div>
+  );
+}
+
 export default function Story() {
   return (
-    <section
-      id="story"
-      className="relative overflow-hidden bg-white px-6 py-24"
-    >
-      <div className="mx-auto max-w-sm">
-
+    <section id="story" className="section-pad relative overflow-hidden bg-white">
+      <div className="mx-auto max-w-sm lg:max-w-5xl">
         <div className="flex justify-center">
           <TopBranch />
         </div>
@@ -179,9 +198,8 @@ export default function Story() {
           <HeartIcon />
         </div>
 
-        {/* Timeline */}
-        <div className="relative mt-16">
-          <div className="absolute left-[27px] top-2 bottom-2 border-l border-dashed border-[#C7D1E2]" />
+        <div className="relative mt-16 lg:hidden">
+          <div className="absolute bottom-2 left-[27px] top-2 border-l border-dashed border-[#C7D1E2]" />
 
           <div className="space-y-14">
             {milestones.map((m, index) => (
@@ -193,16 +211,14 @@ export default function Story() {
                 transition={{ duration: 0.7, delay: index * 0.05 }}
                 className="flex gap-4"
               >
-                {/* left column */}
                 <div className="relative flex w-14 shrink-0 flex-col items-center pt-1">
-                  <p className="heading-font text-center text-[13px] leading-tight text-[#1A3B69]">
+                  <p className="heading-font whitespace-nowrap text-center text-[13px] leading-tight text-[#1A3B69]">
                     {m.year}
                   </p>
                   <span className="relative z-10 mt-2 h-2.5 w-2.5 rounded-full border border-white bg-[#1A3B69]" />
                   <div className="mt-3">{m.icon}</div>
                 </div>
 
-                {/* right column */}
                 <div className="flex-1">
                   <h3 className={`${dancing.className} text-3xl font-bold text-[#26467A]`}>
                     {m.title}
@@ -217,32 +233,72 @@ export default function Story() {
                     <HeartIcon />
                   </div>
 
-		  {
-                    <div
-                      className="relative mt-5 ml-auto w-40 bg-white p-2 pb-4 shadow-sm"
-                      style={{ transform: `rotate(${m.rotate}deg)` }}
-                    >
-                      <span
-                        className="absolute -top-2 left-1/2 h-4 w-10 -translate-x-1/2 bg-[#A9C4E0]/60"
-                        style={{ transform: "rotate(-3deg)" }}
-                      />
-                      <div className="relative aspect-square w-full overflow-hidden">
-                        <Image
-                          src={m.image!}
-                          alt={m.title}
-                          fill
-                          className="object-cover"
-                        />
-                      </div>
-                    </div>
-                  }
+                  <Polaroid
+                    image={m.image}
+                    title={m.title}
+                    rotate={m.rotate}
+                    className="ml-auto mt-5 w-40"
+                  />
                 </div>
               </motion.div>
             ))}
           </div>
         </div>
 
-        <div className="mt-16 text-center">
+        <div className="relative mt-20 hidden lg:block">
+          <div className="absolute bottom-2 left-1/2 top-2 -translate-x-1/2 border-l border-dashed border-[#C7D1E2]" />
+
+          <div className="space-y-24">
+            {milestones.map((m, index) => {
+              const isReversed = index % 2 === 1;
+
+              return (
+                <motion.div
+                  key={m.title}
+                  initial={{ opacity: 0, y: 25 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.7, delay: index * 0.05 }}
+                  className="grid grid-cols-[1fr_auto_1fr] items-center gap-10"
+                >
+                  <div className={isReversed ? "order-3 text-left" : "order-1 text-right"}>
+                    <p className="heading-font text-[13px] tracking-wide text-[#1A3B69]">
+                      {m.year}
+                    </p>
+                    <h3 className={`${dancing.className} mt-2 text-4xl font-bold text-[#26467A]`}>
+                      {m.title}
+                    </h3>
+                    <div
+                      className={`mt-2 h-px w-20 bg-[#C7D1E2] ${isReversed ? "" : "ml-auto"}`}
+                    />
+                    <p className="mt-4 max-w-sm text-sm leading-6 text-[#4A5A78] lg:max-w-md">
+                      {m.description}
+                    </p>
+                    <div className={`mt-3 ${isReversed ? "" : "flex justify-end"}`}>
+                      <HeartIcon />
+                    </div>
+                  </div>
+
+                  <div className="relative z-10 order-2 flex flex-col items-center gap-3">
+                    <span className="h-3 w-3 rounded-full border-2 border-white bg-[#1A3B69]" />
+                    {m.icon}
+                  </div>
+
+                  <div className={isReversed ? "order-1 flex justify-end" : "order-3"}>
+                    <Polaroid
+                      image={m.image}
+                      title={m.title}
+                      rotate={m.rotate}
+                      className="w-48"
+                    />
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="mt-16 text-center lg:mt-24">
           <p className={`${caveat.className} text-lg text-[#4A5A78]`}>Love,</p>
           <p className={`${dancing.className} mt-1 text-2xl font-bold text-[#1A3B69]`}>
             Akshay &amp; Sneha
@@ -255,7 +311,6 @@ export default function Story() {
         <div className="mt-10 flex justify-end">
           <CornerFlower />
         </div>
-
       </div>
     </section>
   );

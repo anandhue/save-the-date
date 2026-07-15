@@ -81,9 +81,11 @@ function EventBlock({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.7, delay }}
-      className="text-center"
+      className="text-center lg:flex-1"
     >
-      <h3 className="heading-font text-[38px] text-[#1A3B69]">{title}</h3>
+      <h3 className="heading-font text-[38px] text-[#1A3B69] md:text-4xl lg:text-[42px]">
+        {title}
+      </h3>
 
       <div className="mt-4 mb-6">
         <OrnateDivider size="sm" />
@@ -111,9 +113,8 @@ function EventBlock({
 
 export default function Programme() {
   return (
-    <section id="programme" className="bg-white px-6 py-24">
-      <div className="mx-auto max-w-sm">
-
+    <section id="programme" className="section-pad bg-white">
+      <div className="mx-auto max-w-sm lg:max-w-4xl">
         <div className="flex justify-center">
           <Sprig />
         </div>
@@ -132,32 +133,42 @@ export default function Programme() {
           <OrnateDivider size="lg" />
         </div>
 
-        <EventBlock
-          title="Wedding Ceremony"
-          time="9:30 AM – 10:30 AM"
-          venue="Sree Vadakurumba Temple"
-          location="Thiroor, Kerala"
-          href="https://maps.app.goo.gl/d45ZkDZywPdx6HFD8"
-          delay={0}
-        />
+        <div className="flex flex-col lg:flex-row lg:items-start lg:gap-12">
+          <EventBlock
+            title="Wedding Ceremony"
+            time="9:30 AM – 10:30 AM"
+            venue="Sree Vadakurumba Temple"
+            location="Thiroor, Kerala"
+            href="https://maps.app.goo.gl/d45ZkDZywPdx6HFD8"
+            delay={0}
+          />
 
-        <div className="my-16">
-          <OrnateDivider size="lg" />
+          <div className="my-16 lg:my-0 lg:flex lg:shrink-0 lg:items-stretch lg:px-2">
+            <div className="lg:hidden">
+              <OrnateDivider size="lg" />
+            </div>
+            <div className="hidden min-h-[12rem] flex-col items-center justify-center gap-4 lg:flex">
+              <span className="w-px flex-1 bg-[#A3B2CA]" />
+              <span className="text-[#778FB2]" aria-hidden="true">
+                ✦
+              </span>
+              <span className="w-px flex-1 bg-[#A3B2CA]" />
+            </div>
+          </div>
+
+          <EventBlock
+            title="Reception"
+            time="6:00 PM – 10:00 PM"
+            venue="Golden Villas & Resorts"
+            location="Poomala"
+            href="https://maps.app.goo.gl/dwyUJjc1V98JKmwNA?g_st=aw"
+            delay={0.1}
+          />
         </div>
-
-        <EventBlock
-          title="Reception"
-          time="6:00 PM – 10:00 PM"
-          venue="Golden Villas & Resorts"
-          location="Poomala"
-          href="https://maps.app.goo.gl/dwyUJjc1V98JKmwNA?g_st=aw"
-          delay={0.1}
-        />
 
         <div className="mt-16 flex justify-center">
           <Sprig className="rotate-180" />
         </div>
-
       </div>
     </section>
   );
