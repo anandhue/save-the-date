@@ -31,7 +31,7 @@ export default function Hero() {
   return (
     <section className="relative min-h-screen overflow-hidden bg-[#FBFBFD]">
       <Image
-        src="/images/hero-bg.png"
+        src="/images/hero-bg.webp"
         alt=""
         fill
         priority

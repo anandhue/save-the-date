@@ -6,10 +6,10 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 
 const images = [
-  "/images/gallery/1.jpg",
-  "/images/gallery/7.jpg",
-  "/images/gallery/5.jpg",
-  "/images/gallery/8.jpg",
+  "/images/gallery/1.webp",
+  "/images/gallery/7.webp",
+  "/images/gallery/5.webp",
+  "/images/gallery/8.webp",
 ];
 
 export default function Gallery() {

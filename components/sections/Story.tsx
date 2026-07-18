@@ -108,7 +108,7 @@ const milestones = [
     title: "We Met",
     description: "Met in our first year of college.",
     icon: <LeafIcon />,
-    image: "/images/gallery/6.jpg",
+    image: "/images/gallery/6.webp",
     rotate: -3,
   },
   {
@@ -116,7 +116,7 @@ const milestones = [
     title: "Became Friends",
     description: "We became friends and made countless memories.",
     icon: <HeartIcon />,
-    image: "/images/gallery/3.jpg",
+    image: "/images/gallery/3.webp",
     rotate: 2,
   },
   {
@@ -124,7 +124,7 @@ const milestones = [
     title: "Fell in Love",
     description: "Our friendship turned into something beautiful.",
     icon: <HeartIcon />,
-    image: "/images/gallery/2.jpg",
+    image: "/images/gallery/2.webp",
     rotate: -2,
   },
   {
@@ -132,7 +132,7 @@ const milestones = [
     title: "Getting Married",
     description: "Finally getting married and beginning our forever.",
     icon: <RingIcon />,
-    image: "/images/gallery/4.jpg",
+    image: "/images/gallery/4.webp",
     rotate: 2,
   },
 ];
@@ -150,7 +150,7 @@ function Polaroid({
 }) {
   return (
     <div
-      className={`relative bg-white p-2 pb-4 shadow-sm ${className}`}
+      className={`relative bg-white p-2 pb-4 shadow-sm hover:scale-105 transition-all duration-300 hover:cursor-pointer ${className}`}
       style={{ transform: `rotate(${rotate}deg)` }}
     >
       <span
@@ -158,7 +158,7 @@ function Polaroid({
         style={{ transform: "rotate(-3deg)" }}
       />
       <div className="relative aspect-square w-full overflow-hidden">
-        <Image src={image} alt={title} fill className="object-cover" />
+        <Image src={image} alt={title} fill className="object-cover hover:scale-105 transition-all duration-500 hover:cursor-pointer" />
       </div>
     </div>
   );

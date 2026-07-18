@@ -64,7 +64,7 @@ export const metadata: Metadata = {
 
     images: [
       {
-        url: "/og-image.png",
+        url: "/og-image.webp",
         width: 1200,
         height: 630,
         alt: "Akshay & Sneha Wedding Invitation",
@@ -80,7 +80,7 @@ export const metadata: Metadata = {
     description:
       "Join us as we begin forever. Save the Date • 23 August 2026.",
 
-    images: ["/og-image.png"],
+    images: ["/og-image.webp"],
   },
 };
 
